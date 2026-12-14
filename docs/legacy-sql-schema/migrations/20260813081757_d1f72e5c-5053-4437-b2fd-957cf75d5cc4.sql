@@ -1,0 +1,1 @@
+ALTER FUNCTION public.import_supplier_vehicle_units(uuid, uuid, uuid, text, text, text, jsonb, jsonb) SECURITY INVOKER;

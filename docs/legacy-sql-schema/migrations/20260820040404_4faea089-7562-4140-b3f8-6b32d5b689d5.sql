@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS public.data_import_stage;

@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.seed_role_permissions() FROM PUBLIC, anon, authenticated;

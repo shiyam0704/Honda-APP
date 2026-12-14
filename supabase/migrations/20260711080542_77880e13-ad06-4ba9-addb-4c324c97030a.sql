@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.enforce_unique_request_per_period() FROM PUBLIC, anon, authenticated;

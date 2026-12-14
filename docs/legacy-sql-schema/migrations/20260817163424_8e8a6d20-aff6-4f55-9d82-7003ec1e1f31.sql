@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS public.stg_import_rows;

@@ -1,0 +1,7 @@
+INSERT INTO public.products (workspace_id, sku, name, category_id, vehicle_model_id, vehicle_variant_id, colour_group_id, colour_id, unit, active)
+SELECT '221e664a-f544-4a7e-8165-0900632ec050', 'CBF190MASIDNH303', 'HORNET 2.0-OBD2B - MAT AXIS GRAY METALL', '12624772-037f-4438-a804-a757778d969c', '5353363a-8189-4ef3-99e2-4016b552d103', '1d953764-26f5-4335-9965-6478e13aa28c', '15feb305-2de8-46a4-8a77-831e98ca000a', 'd903255c-840c-4f93-b4a9-3a3d90fc4d9f', 'unit', true
+WHERE NOT EXISTS (SELECT 1 FROM public.products p WHERE p.workspace_id='221e664a-f544-4a7e-8165-0900632ec050' AND p.vehicle_model_id='5353363a-8189-4ef3-99e2-4016b552d103' AND p.vehicle_variant_id='1d953764-26f5-4335-9965-6478e13aa28c' AND p.colour_id='d903255c-840c-4f93-b4a9-3a3d90fc4d9f');
+
+INSERT INTO public.products (workspace_id, sku, name, category_id, vehicle_model_id, vehicle_variant_id, colour_group_id, colour_id, unit, active)
+SELECT '221e664a-f544-4a7e-8165-0900632ec050', 'CBF125S5IDPB123', 'SHINE 125 DISC-OBD2B - PEARL SIREN BLUE-A', '12624772-037f-4438-a804-a757778d969c', '5e43781c-f4d3-4c5b-865b-fbfc0174acf7', 'e87c7aaa-7d5b-46d9-8bbf-4641a81af869', '24e562bf-868b-4a3c-bf64-d20978861428', 'fe3ab255-03da-494f-b967-d98670357bf0', 'unit', true
+WHERE NOT EXISTS (SELECT 1 FROM public.products p WHERE p.workspace_id='221e664a-f544-4a7e-8165-0900632ec050' AND p.vehicle_model_id='5e43781c-f4d3-4c5b-865b-fbfc0174acf7' AND p.vehicle_variant_id='e87c7aaa-7d5b-46d9-8bbf-4641a81af869' AND p.colour_id='fe3ab255-03da-494f-b967-d98670357bf0');

@@ -1,0 +1,1 @@
+ALTER TABLE public.sales_invoices ADD COLUMN IF NOT EXISTS credit_status boolean;

@@ -1,0 +1,2 @@
+ALTER TABLE public.sales_bookings ADD COLUMN IF NOT EXISTS lead_id uuid REFERENCES public.leads(id) ON DELETE SET NULL;
+CREATE INDEX IF NOT EXISTS sales_bookings_lead_id_idx ON public.sales_bookings (lead_id);

@@ -1,0 +1,1 @@
+ALTER TABLE public.departments DROP COLUMN IF EXISTS location_id;

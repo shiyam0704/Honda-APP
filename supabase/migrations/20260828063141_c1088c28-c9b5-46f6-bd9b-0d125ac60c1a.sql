@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.assert_transfer_member(uuid) FROM authenticated, anon, public;
