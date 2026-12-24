@@ -202,16 +202,16 @@ function RegistrationReconPage() {
           const inv = invById.get(r.invoiceId);
           const ok = inv
             ? unwrap(
-                await executeQuery((db) =>
-                  insuredInvoiceIds(db, wsId!, [
-                    {
-                      id: inv.id,
-                      vehicle_unit_id: inv.vehicle_unit_id,
-                      frame: inv.vehicle_unit_id ? unitById.get(inv.vehicle_unit_id)?.frame_number ?? null : null,
-                    },
-                  ]),
-                ),
-              ).has(inv.id)
+              await executeQuery((db) =>
+                insuredInvoiceIds(db, wsId!, [
+                  {
+                    id: inv.id,
+                    vehicle_unit_id: inv.vehicle_unit_id,
+                    frame: inv.vehicle_unit_id ? unitById.get(inv.vehicle_unit_id)?.frame_number ?? null : null,
+                  },
+                ]),
+              ),
+            ).has(inv.id)
             : true;
           const capped = capRegistrationStatus(patch.status, ok);
           if (capped !== patch.status) { patch.status = capped; keptApplied++; }

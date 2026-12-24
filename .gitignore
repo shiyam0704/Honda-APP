@@ -24,6 +24,9 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Vercel
+.vercel
+
 # Bulk image processing outputs (never commit bike images or reports)
 processed-bike-images/
 
