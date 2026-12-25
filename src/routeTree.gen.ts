@@ -16,6 +16,7 @@ import { Route as AuthenticatedPlatformRouteImport } from './routes/_authenticat
 import { Route as CSlugRouteImport } from './routes/c.$slug'
 import { Route as ApiPublicAppIconRouteImport } from './routes/api/public/app-icon'
 import { Route as ApiPublicManifestDotwebmanifestRouteImport } from './routes/api/public/manifest[.]webmanifest'
+import { Route as ApiPublicOverviewRouteImport } from './routes/api/public/overview'
 import { Route as ApiPublicWorkspaceLogoRouteImport } from './routes/api/public/workspace-logo'
 import { Route as CSlugDashboardRouteImport } from './routes/c.$slug/dashboard'
 import { Route as CSlugEmployeesRouteImport } from './routes/c.$slug/employees'
@@ -91,6 +92,8 @@ import { Route as CSlugStocksTransfersRouteImport } from './routes/c.$slug/stock
 import { Route as CSlugTasksIndexRouteImport } from './routes/c.$slug/tasks.index'
 import { Route as CSlugTasksAssignedRouteImport } from './routes/c.$slug/tasks.assigned'
 import { Route as CSlugTasksMyRouteImport } from './routes/c.$slug/tasks.my'
+import { Route as CSlugUploadsCallVsFollowupRouteImport } from './routes/c.$slug/uploads_.call-vs-followup'
+import { Route as CSlugUploadsCallsRouteImport } from './routes/c.$slug/uploads_.calls'
 import { Route as CSlugUploadsInsuranceRouteImport } from './routes/c.$slug/uploads_.insurance'
 import { Route as CSlugUploadsRegistrationRouteImport } from './routes/c.$slug/uploads_.registration'
 import { Route as CSlugUploadsRetailRouteImport } from './routes/c.$slug/uploads_.retail'
@@ -141,6 +144,11 @@ const ApiPublicManifestDotwebmanifestRoute =
     path: '/api/public/manifest.webmanifest',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicOverviewRoute = ApiPublicOverviewRouteImport.update({
+  id: '/api/public/overview',
+  path: '/api/public/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicWorkspaceLogoRoute = ApiPublicWorkspaceLogoRouteImport.update({
   id: '/api/public/workspace-logo',
   path: '/api/public/workspace-logo',
@@ -525,6 +533,17 @@ const CSlugTasksMyRoute = CSlugTasksMyRouteImport.update({
   path: '/my',
   getParentRoute: () => CSlugTasksRoute,
 } as any)
+const CSlugUploadsCallVsFollowupRoute =
+  CSlugUploadsCallVsFollowupRouteImport.update({
+    id: '/uploads_/call-vs-followup',
+    path: '/uploads/call-vs-followup',
+    getParentRoute: () => CSlugRoute,
+  } as any)
+const CSlugUploadsCallsRoute = CSlugUploadsCallsRouteImport.update({
+  id: '/uploads_/calls',
+  path: '/uploads/calls',
+  getParentRoute: () => CSlugRoute,
+} as any)
 const CSlugUploadsInsuranceRoute = CSlugUploadsInsuranceRouteImport.update({
   id: '/uploads_/insurance',
   path: '/uploads/insurance',
@@ -612,6 +631,7 @@ export interface FileRoutesByFullPath {
   '/c/$slug': typeof CSlugRouteWithChildren
   '/api/public/app-icon': typeof ApiPublicAppIconRoute
   '/api/public/manifest.webmanifest': typeof ApiPublicManifestDotwebmanifestRoute
+  '/api/public/overview': typeof ApiPublicOverviewRoute
   '/api/public/workspace-logo': typeof ApiPublicWorkspaceLogoRoute
   '/c/$slug/dashboard': typeof CSlugDashboardRoute
   '/c/$slug/employees': typeof CSlugEmployeesRouteWithChildren
@@ -679,6 +699,8 @@ export interface FileRoutesByFullPath {
   '/c/$slug/stocks/transfers': typeof CSlugStocksTransfersRoute
   '/c/$slug/tasks/assigned': typeof CSlugTasksAssignedRoute
   '/c/$slug/tasks/my': typeof CSlugTasksMyRoute
+  '/c/$slug/uploads/call-vs-followup': typeof CSlugUploadsCallVsFollowupRoute
+  '/c/$slug/uploads/calls': typeof CSlugUploadsCallsRoute
   '/c/$slug/uploads/insurance': typeof CSlugUploadsInsuranceRoute
   '/c/$slug/uploads/registration': typeof CSlugUploadsRegistrationRoute
   '/c/$slug/uploads/retail': typeof CSlugUploadsRetailRoute
@@ -709,6 +731,7 @@ export interface FileRoutesByTo {
   '/c/$slug': typeof CSlugRouteWithChildren
   '/api/public/app-icon': typeof ApiPublicAppIconRoute
   '/api/public/manifest.webmanifest': typeof ApiPublicManifestDotwebmanifestRoute
+  '/api/public/overview': typeof ApiPublicOverviewRoute
   '/api/public/workspace-logo': typeof ApiPublicWorkspaceLogoRoute
   '/c/$slug/dashboard': typeof CSlugDashboardRoute
   '/c/$slug/flow-dashboard': typeof CSlugFlowDashboardRoute
@@ -767,6 +790,8 @@ export interface FileRoutesByTo {
   '/c/$slug/stocks/transfers': typeof CSlugStocksTransfersRoute
   '/c/$slug/tasks/assigned': typeof CSlugTasksAssignedRoute
   '/c/$slug/tasks/my': typeof CSlugTasksMyRoute
+  '/c/$slug/uploads/call-vs-followup': typeof CSlugUploadsCallVsFollowupRoute
+  '/c/$slug/uploads/calls': typeof CSlugUploadsCallsRoute
   '/c/$slug/uploads/insurance': typeof CSlugUploadsInsuranceRoute
   '/c/$slug/uploads/registration': typeof CSlugUploadsRegistrationRoute
   '/c/$slug/uploads/retail': typeof CSlugUploadsRetailRoute
@@ -797,6 +822,7 @@ export interface FileRoutesById {
   '/c/$slug': typeof CSlugRouteWithChildren
   '/api/public/app-icon': typeof ApiPublicAppIconRoute
   '/api/public/manifest.webmanifest': typeof ApiPublicManifestDotwebmanifestRoute
+  '/api/public/overview': typeof ApiPublicOverviewRoute
   '/api/public/workspace-logo': typeof ApiPublicWorkspaceLogoRoute
   '/c/$slug/dashboard': typeof CSlugDashboardRoute
   '/c/$slug/employees': typeof CSlugEmployeesRouteWithChildren
@@ -864,6 +890,8 @@ export interface FileRoutesById {
   '/c/$slug/stocks/transfers': typeof CSlugStocksTransfersRoute
   '/c/$slug/tasks/assigned': typeof CSlugTasksAssignedRoute
   '/c/$slug/tasks/my': typeof CSlugTasksMyRoute
+  '/c/$slug/uploads_/call-vs-followup': typeof CSlugUploadsCallVsFollowupRoute
+  '/c/$slug/uploads_/calls': typeof CSlugUploadsCallsRoute
   '/c/$slug/uploads_/insurance': typeof CSlugUploadsInsuranceRoute
   '/c/$slug/uploads_/registration': typeof CSlugUploadsRegistrationRoute
   '/c/$slug/uploads_/retail': typeof CSlugUploadsRetailRoute
@@ -896,6 +924,7 @@ export interface FileRouteTypes {
     | '/c/$slug'
     | '/api/public/app-icon'
     | '/api/public/manifest.webmanifest'
+    | '/api/public/overview'
     | '/api/public/workspace-logo'
     | '/c/$slug/dashboard'
     | '/c/$slug/employees'
@@ -963,6 +992,8 @@ export interface FileRouteTypes {
     | '/c/$slug/stocks/transfers'
     | '/c/$slug/tasks/assigned'
     | '/c/$slug/tasks/my'
+    | '/c/$slug/uploads/call-vs-followup'
+    | '/c/$slug/uploads/calls'
     | '/c/$slug/uploads/insurance'
     | '/c/$slug/uploads/registration'
     | '/c/$slug/uploads/retail'
@@ -993,6 +1024,7 @@ export interface FileRouteTypes {
     | '/c/$slug'
     | '/api/public/app-icon'
     | '/api/public/manifest.webmanifest'
+    | '/api/public/overview'
     | '/api/public/workspace-logo'
     | '/c/$slug/dashboard'
     | '/c/$slug/flow-dashboard'
@@ -1051,6 +1083,8 @@ export interface FileRouteTypes {
     | '/c/$slug/stocks/transfers'
     | '/c/$slug/tasks/assigned'
     | '/c/$slug/tasks/my'
+    | '/c/$slug/uploads/call-vs-followup'
+    | '/c/$slug/uploads/calls'
     | '/c/$slug/uploads/insurance'
     | '/c/$slug/uploads/registration'
     | '/c/$slug/uploads/retail'
@@ -1080,6 +1114,7 @@ export interface FileRouteTypes {
     | '/c/$slug'
     | '/api/public/app-icon'
     | '/api/public/manifest.webmanifest'
+    | '/api/public/overview'
     | '/api/public/workspace-logo'
     | '/c/$slug/dashboard'
     | '/c/$slug/employees'
@@ -1147,6 +1182,8 @@ export interface FileRouteTypes {
     | '/c/$slug/stocks/transfers'
     | '/c/$slug/tasks/assigned'
     | '/c/$slug/tasks/my'
+    | '/c/$slug/uploads_/call-vs-followup'
+    | '/c/$slug/uploads_/calls'
     | '/c/$slug/uploads_/insurance'
     | '/c/$slug/uploads_/registration'
     | '/c/$slug/uploads_/retail'
@@ -1178,6 +1215,7 @@ export interface RootRouteChildren {
   CSlugRoute: typeof CSlugRouteWithChildren
   ApiPublicAppIconRoute: typeof ApiPublicAppIconRoute
   ApiPublicManifestDotwebmanifestRoute: typeof ApiPublicManifestDotwebmanifestRoute
+  ApiPublicOverviewRoute: typeof ApiPublicOverviewRoute
   ApiPublicWorkspaceLogoRoute: typeof ApiPublicWorkspaceLogoRoute
   CSlugAuthRoute: typeof CSlugAuthRoute
   CSlugManifestDotwebmanifestRoute: typeof CSlugManifestDotwebmanifestRoute
@@ -1232,6 +1270,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/manifest.webmanifest'
       fullPath: '/api/public/manifest.webmanifest'
       preLoaderRoute: typeof ApiPublicManifestDotwebmanifestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/overview': {
+      id: '/api/public/overview'
+      path: '/api/public/overview'
+      fullPath: '/api/public/overview'
+      preLoaderRoute: typeof ApiPublicOverviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/workspace-logo': {
@@ -1759,6 +1804,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CSlugTasksMyRouteImport
       parentRoute: typeof CSlugTasksRoute
     }
+    '/c/$slug/uploads_/call-vs-followup': {
+      id: '/c/$slug/uploads_/call-vs-followup'
+      path: '/uploads/call-vs-followup'
+      fullPath: '/c/$slug/uploads/call-vs-followup'
+      preLoaderRoute: typeof CSlugUploadsCallVsFollowupRouteImport
+      parentRoute: typeof CSlugRoute
+    }
+    '/c/$slug/uploads_/calls': {
+      id: '/c/$slug/uploads_/calls'
+      path: '/uploads/calls'
+      fullPath: '/c/$slug/uploads/calls'
+      preLoaderRoute: typeof CSlugUploadsCallsRouteImport
+      parentRoute: typeof CSlugRoute
+    }
     '/c/$slug/uploads_/insurance': {
       id: '/c/$slug/uploads_/insurance'
       path: '/uploads/insurance'
@@ -2146,6 +2205,8 @@ interface CSlugRouteChildren {
   CSlugStocksRoute: typeof CSlugStocksRouteWithChildren
   CSlugTasksRoute: typeof CSlugTasksRouteWithChildren
   CSlugUploadsRoute: typeof CSlugUploadsRoute
+  CSlugUploadsCallVsFollowupRoute: typeof CSlugUploadsCallVsFollowupRoute
+  CSlugUploadsCallsRoute: typeof CSlugUploadsCallsRoute
   CSlugUploadsInsuranceRoute: typeof CSlugUploadsInsuranceRoute
   CSlugUploadsRegistrationRoute: typeof CSlugUploadsRegistrationRoute
   CSlugUploadsRetailRoute: typeof CSlugUploadsRetailRoute
@@ -2165,6 +2226,8 @@ const CSlugRouteChildren: CSlugRouteChildren = {
   CSlugStocksRoute: CSlugStocksRouteWithChildren,
   CSlugTasksRoute: CSlugTasksRouteWithChildren,
   CSlugUploadsRoute: CSlugUploadsRoute,
+  CSlugUploadsCallVsFollowupRoute: CSlugUploadsCallVsFollowupRoute,
+  CSlugUploadsCallsRoute: CSlugUploadsCallsRoute,
   CSlugUploadsInsuranceRoute: CSlugUploadsInsuranceRoute,
   CSlugUploadsRegistrationRoute: CSlugUploadsRegistrationRoute,
   CSlugUploadsRetailRoute: CSlugUploadsRetailRoute,
@@ -2180,6 +2243,7 @@ const rootRouteChildren: RootRouteChildren = {
   CSlugRoute: CSlugRouteWithChildren,
   ApiPublicAppIconRoute: ApiPublicAppIconRoute,
   ApiPublicManifestDotwebmanifestRoute: ApiPublicManifestDotwebmanifestRoute,
+  ApiPublicOverviewRoute: ApiPublicOverviewRoute,
   ApiPublicWorkspaceLogoRoute: ApiPublicWorkspaceLogoRoute,
   CSlugAuthRoute: CSlugAuthRoute,
   CSlugManifestDotwebmanifestRoute: CSlugManifestDotwebmanifestRoute,

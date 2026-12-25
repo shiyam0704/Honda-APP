@@ -257,6 +257,10 @@ export const TABLE_COLUMNS = {
   lead_enquiries:
     "id, workspace_id, enquiry_no, lead_id, dealer_id, location_id, executive_employee_id, enquiry_date, enquiry_status, enquiry_category, customer_name, mobile, model_name, variant_name, colour_name, source, executive_name, next_followup_date, followup_count, last_followup_date, raw, created_at, updated_at",
   lead_enquiry_imports: "id, workspace_id, file_name, row_count, summary, created_by, created_at",
+  call_record_uploads:
+    "id, workspace_id, file_name, file_size, rows_read, rows_inserted, rows_skipped, rows_invalid, date_from, date_to, status, error_message, uploaded_by, created_at",
+  call_records:
+    "id, workspace_id, upload_id, unique_id, call_date, call_date_ymd, salesperson_name, salesperson_code, salesperson_phone, employee_id, customer_name, customer_phone, customer_phone_norm, call_type, call_status, duration_seconds, recording_url, notes, raw, created_at",
   sales_bookings:
     "id, workspace_id, number, booking_date, expected_delivery_date, customer_id, customer_name, customer_phone, customer_email, lead_id, dealer_id, location_id, vehicle_variant_id, colour_id, vehicle_unit_id, status, notes, booked_by, booked_by_employee_id, archived_at, created_at, updated_at",
   sales_allocations:

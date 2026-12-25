@@ -53,6 +53,8 @@ export const ROUTE_PERMISSIONS: Record<string, string> = {
   "/tasks/my": "tasks.view",
   "/tasks/assigned": "tasks.assign",
   "/uploads": "uploads.view",
+  "/uploads/calls": "leads.import",
+  "/uploads/call-vs-followup": "leads.view",
 
   "/uploads/insurance": "sales.insurance.manage",
   "/uploads/registration": "sales.registrations.manage",

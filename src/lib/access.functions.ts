@@ -37,10 +37,10 @@ export const verifyAdminAccess = createServerFn({ method: "POST" })
       .sort((a, b) => a.name.localeCompare(b.name));
 
     let destination: AdminDestination = { kind: "none" };
-    if (isPlatformAdmin) {
-      destination = { kind: "platform" };
-    } else if (adminWorkspaces.length > 0) {
+    if (adminWorkspaces.length > 0) {
       destination = { kind: "workspace", slug: adminWorkspaces[0].slug, name: adminWorkspaces[0].name };
+    } else if (isPlatformAdmin) {
+      destination = { kind: "platform" };
     }
 
     return {

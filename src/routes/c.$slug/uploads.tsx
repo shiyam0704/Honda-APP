@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ChevronRight, FileSpreadsheet, Truck, Boxes, Receipt, ShieldCheck, FileCheck2, ClipboardList } from "lucide-react";
+import { ChevronRight, FileSpreadsheet, Truck, Boxes, Receipt, ShieldCheck, FileCheck2, ClipboardList, PhoneCall } from "lucide-react";
 import { PageHeader } from "@/components/app/PageHeader";
 import { EmptyState } from "@/components/app/EmptyState";
 import { useWorkspace } from "@/hooks/use-workspace";
@@ -49,6 +49,15 @@ function UploadsHub() {
     <div>
       <PageHeader title="Upload" subtitle="Bulk data uploads" />
       <div className="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        {canLeads && (
+          <Link to="/c/$slug/uploads/calls" params={{ slug }} className="block h-full">
+            <UploadCard
+              icon={<PhoneCall className="h-5 w-5" />}
+              label="Call Record Upload"
+              desc="Salesperson call history & comparison"
+            />
+          </Link>
+        )}
         {canLeads && (
           <Link to="/c/$slug/leads/upload" params={{ slug }} className="block h-full">
             <UploadCard

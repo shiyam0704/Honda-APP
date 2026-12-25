@@ -17,7 +17,7 @@ import {
   Building2,
   type LucideIcon,
 } from "lucide-react";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { checkWorkspaceAccess } from "@/lib/access.functions";
 import { useWorkspace } from "@/hooks/use-workspace";
@@ -220,6 +220,7 @@ function WorkspaceShell() {
   const navigate = useNavigate();
   const router = useRouter();
   const qc = useQueryClient();
+  const loggingOutRef = useRef(false);
 
   const can = useCallback(
     (key: string) => resolvePermission(key, hasPermission, role),
@@ -296,7 +297,7 @@ function WorkspaceShell() {
   // Not signed in on a company URL → send to that company's sign-in page, not platform admin,
   // remembering the page they were trying to reach.
   useEffect(() => {
-    if (ready && !user) {
+    if (ready && !user && !loggingOutRef.current) {
       navigate({
         to: "/c/$slug/auth",
         params: { slug: slugParam },
@@ -344,13 +345,14 @@ function WorkspaceShell() {
   );
 
   const logout = useCallback(async () => {
+    loggingOutRef.current = true;
     await qc.cancelQueries();
     qc.clear();
     clearLeadRamCache();
     await clearAllSmartCaches();
     await signOutUser();
-    navigate({ to: "/c/$slug/auth", params: { slug: slugParam }, replace: true });
-  }, [qc, navigate, slugParam]);
+    navigate({ to: "/", replace: true });
+  }, [qc, navigate]);
 
   const closeMobileMenu = useCallback(() => setOpenMobile(false), []);
 

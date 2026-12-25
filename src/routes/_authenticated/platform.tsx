@@ -90,7 +90,7 @@ function PlatformPage() {
     await qc.cancelQueries();
     qc.clear();
     await signOutUser();
-    navigate({ to: "/auth", replace: true });
+    navigate({ to: "/", replace: true });
   }
 
   const { sort, toggleSort, sortRows } = useTableSort<WorkspaceRow>({

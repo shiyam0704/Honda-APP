@@ -40,3 +40,6 @@ processed-bike-images/
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+.env*
